@@ -1,17 +1,27 @@
 ## Hi, I'm Qichang Zheng (郑其昌)
 
-AI Agent platform lead in Shanghai. I build infrastructure for running AI agents in production, and the tooling to run fleets of coding agents in parallel.
+AI Agent platform lead in Shanghai. I build the environment AI agents run in, and a platform for developers to orchestrate many agents working together on complex projects.
 
-Most of my work lives in private repositories, which is why the contribution graph below is busy and the public repo list is not.
+Most of my work lives in private repositories, which is why the contribution graph below is busy and the public repo list is not. There is a two-minute film and an animated tour of the four systems at [qichangzheng.net](https://www.qichangzheng.net).
 
 ### What I work on
 
-- **North Agent Cloud**: a platform for building, deploying, and running AI agents. Scheduling, sandbox isolation, egress control, credential custody, elastic scaling, and end-to-end tracing. In production across several deployments.
-- **North Sandbox**: a multi-tenant sandbox service compatible with the E2B protocol. Per-template warm pools bring sandbox acquisition down to milliseconds, with JuiceFS over object storage as the sandbox file system.
-- **North Firewall** (built solo): transparent egress interception with iptables, HTTPS inspection through CA injection and MITM, and Vault-backed credential isolation, so agents only ever see placeholders.
-- **Agent Team** (built solo, 1,400+ commits): a control plane that runs 5 to 10 Claude Code / Codex agents in parallel across machines, each in its own git worktree and Kubernetes namespace. It gives every agent a status board, an activity timeline, and message delivery with receipts; it patrols them every minute; and its custom Stop hooks catch specific failure modes, for example an agent that says it will keep going and then ends its turn. Nothing is called done until a second agent has tried to prove it broken.
+- **North Agent Cloud** (core developer, leading a team of 10): a one-stop cloud platform for building, running, and launching AI agents. Scheduling, sandbox isolation, egress control, credential custody, and end-to-end tracing. The runtime and the sandbox scale separately, which fits about 10x more sandboxes on the same resources. In production across several deployments.
+- **North Sandbox** (core developer): an E2B-compatible sandbox service for agents, model training, and RL. Warm pools make claiming a sandbox take milliseconds. Its high-density design follows DeepSeek's DSec paper: sandboxes share image layers (OverlayFS + EROFS) and host memory (pmem + DAX), so one bare-metal host carries 3x as many microVMs, with 1,250+ running at once in tests.
+- **North Firewall** (built solo): a transparent egress firewall. HTTPS is audited per request, access is denied by default, and agents only ever see placeholder credentials; the gateway swaps in the real key once policy allows the request.
+- **Agent Team** (built solo, 6,300+ commits): a platform that schedules many coding agents across machines to work in parallel and talk to each other. Every user gets an isolated container; agents sleep when idle and wake on a message, from the web, the mobile app, Feishu, or WeChat. Nothing counts as done until a second agent has tried, end to end, to prove it broken. Since I started working through it, my merged pull requests went from 41 to 446 a month.
 
-Public bits: agent examples and fixes in [nexau-cookbook](https://github.com/hzhua/nexau-cookbook).
+### Open source
+
+- [libkrun](https://github.com/libkrun/libkrun/pulls?q=is%3Apr+is%3Amerged+author%3AQichangZheng) (virtualization-based process isolation): made macOS VMs give free memory back to the host, and fixed a guest memory leak in the balloon device.
+- [open-connector](https://github.com/oomol-lab/open-connector/pull/954) (auth gateway connecting SaaS providers to agents): fixed a memory leak in the MCP server.
+- [nexau-cookbook](https://github.com/hzhua/nexau-cookbook): agent examples and fixes for the NexAU platform.
+- [mechanism-animation](https://github.com/QichangZheng/mechanism-animation): an agent skill that explains a mechanism as a step-by-step animated web page.
+
+### Papers
+
+- [NorthCUA Technical Report: Turbocharging Computer-Use Agents through Experience at Scale](https://arxiv.org/abs/2611.02102) (co-author), 2026
+- More on [Google Scholar](https://scholar.google.com/citations?user=Ou5NnWwAAAAJ)
 
 ### Before that
 
